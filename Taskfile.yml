@@ -1,0 +1,15 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  apply:
+    cmds:
+    - terraform apply
+  plan:
+    cmds:
+    - terraform plan -out main.tfplan
+  destory:
+    cmds:
+    - terraform plan -destroy -out main.destroy.tfplan
+    - terraform apply main.destroy.tfplan
